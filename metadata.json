@@ -1,0 +1,6 @@
+{
+  "name": "سامانه مدیریت مورد استاندارد PCM v2.0",
+  "description": "سامانه جامع و هوشمند راهنمای عملیاتی، پرونده استاندارد و ابزارهای تخصصی مدیریت مورد (CMSA & ISO 9001/30401) مؤسسه خیریه دارالاحسان",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

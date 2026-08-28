@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f7f4;
+  --ink: #1a1a1a;
+  --ink-secondary: rgba(26, 26, 26, 0.65);
+  --ink-muted: rgba(26, 26, 26, 0.45);
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --border: rgba(26, 26, 26, 0.1);
+  --border-strong: rgba(26, 26, 26, 0.2);
+  --card-bg: #ffffff;
+  --header-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --subtle-bg: #f8f7f4;
+  --font-scale: 1;
+}
+
+/* Day Mode (Default Clean Editorial) */
+[data-theme="day"] {
+  --bg: #f8f7f4;
+  --ink: #1a1a1a;
+  --ink-secondary: rgba(26, 26, 26, 0.7);
+  --ink-muted: rgba(26, 26, 26, 0.45);
+  --card-bg: #ffffff;
+  --header-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --subtle-bg: #f1efe9;
+  --border: rgba(26, 26, 26, 0.1);
+  --border-strong: rgba(26, 26, 26, 0.2);
+}
+
+/* Night Mode (Dark Charcoal Obsidian) */
+[data-theme="night"] {
+  --bg: #0b0f19;
+  --ink: #f1f5f9;
+  --ink-secondary: rgba(241, 245, 249, 0.75);
+  --ink-muted: rgba(241, 245, 249, 0.45);
+  --card-bg: #131b2e;
+  --header-bg: #0e1526;
+  --sidebar-bg: #0e1526;
+  --subtle-bg: #1a233a;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+}
+
+/* Sepia Mode (Warm Bookish & Eye-Care) */
+[data-theme="sepia"] {
+  --bg: #f7f1e3;
+  --ink: #2c2518;
+  --ink-secondary: rgba(44, 37, 24, 0.72);
+  --ink-muted: rgba(44, 37, 24, 0.48);
+  --card-bg: #fdfbf7;
+  --header-bg: #efe7d3;
+  --sidebar-bg: #efe7d3;
+  --subtle-bg: #eae0c7;
+  --border: rgba(44, 37, 24, 0.12);
+  --border-strong: rgba(44, 37, 24, 0.25);
+}
+
+/* Frosted Night (Midnight Indigo) */
+[data-theme="frosted-night"] {
+  --bg: #030712;
+  --ink: #f9fafb;
+  --ink-secondary: rgba(249, 250, 251, 0.75);
+  --ink-muted: rgba(249, 250, 251, 0.45);
+  --card-bg: #0c142b;
+  --header-bg: #070d1e;
+  --sidebar-bg: #070d1e;
+  --subtle-bg: #162044;
+  --border: rgba(99, 102, 241, 0.2);
+  --border-strong: rgba(99, 102, 241, 0.35);
+}
+
+@layer base {
+  * {
+    font-family: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  html {
+    font-size: calc(16px * var(--font-scale, 1));
+  }
+
+  code, kbd, samp, pre, .font-mono {
+    font-family: "JetBrains Mono", monospace !important;
+  }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Utility Theme Class Bindings */
+.theme-card {
+  background-color: var(--card-bg);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.theme-subtle {
+  background-color: var(--subtle-bg);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-header {
+  background-color: var(--header-bg);
+  border-color: var(--border-strong);
+}
+
+.theme-sidebar {
+  background-color: var(--sidebar-bg);
+  border-color: var(--border);
+}
+
+.theme-ink-secondary {
+  color: var(--ink-secondary);
+}
+
+.theme-ink-muted {
+  color: var(--ink-muted);
+}
+
+/* Custom crisp minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
+
